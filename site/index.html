@@ -12,164 +12,171 @@
     <meta name="url" property="url" content="https://folleach.net/">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <style>
-        * {
-            font-family: sans-serif;
-            color: #133051;
-        }
-
         body {
-            background-color: #3062d0;
-            background-image: url("content/images/artist.jpg");
-            background-position: var(--position, 100% 40%);
-            background-size: var(--scale, 200%);
+            font-family: ui-monospace, monospace;
             image-rendering: pixelated;
-
-            height: 100dvh;
             margin: 0;
+            background-color: #c59f79;
+            color: #090e31;
+        }
 
-            user-select: none;
-            background-repeat: no-repeat;
-            will-change: background-position, background-size;
+        body > * {
+            position: relative;
         }
-        h1, p {
-            margin: 0.1em 0;
+
+        h1, h2, h3, h4, p {
+            margin: 0;
         }
-        h1 {
-            font-size: 2.7em;
-        }
+
         p {
-            font-size: 1.3rem;
+            margin-top: 0.75em;
         }
-        a {
+
+        /* mail wolf */
+        .mail-container {
+            user-select: none;
+            pointer-events: none;
+            position: absolute;
+            width: 400px;
+            right:  0px;
+            bottom: -104px
+        }
+        .mail-trigger {
+            pointer-events: all;
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(13% 26%, 38% 36%, 29% 48%, 5% 38%);
+            /* background-color: rgba(255, 0, 0, 0.3); */
+        }
+        .mail-imgs img {
+            display: block;
+        }
+        .mail-imgs img:last-child {
+            display: none;
+        }
+        .mail-trigger:hover + .mail-imgs img:first-child {
+            display: none;
+        }
+        .mail-trigger:hover + .mail-imgs img:last-child {
+            display: block;
+        }
+        .mail-about {
+            position: absolute;
+            width: 300px;
+            right: 160px;
+            bottom: 370px;
+        }
+        /* end of mail wolf */
+
+        /* title */
+        .title-container {
+            position: absolute;
+            right: 420px;
+            bottom: 150px;
+            width:  min(420px, calc(100vw - 420px - 24px));
+        }
+
+        .title-social-arrow::after {
+            content: "";
+            background-image: url("content/images/social_arrow.avif");
+            display: inline-block;
+            width: 2em;
+            height: 2em;
+            vertical-align: -1.2em;
+
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .flk {
+            --color: #3886d7;
+            font-weight: bold;
+            color: var(--color);
+            background-color:rgb(233, 239, 255);
+            padding: 0.075em 0.2em;
+            margin: 0 -0.2em;
+            border-radius: 0.1em;
+            border: solid color-mix(in oklab, var(--color) 50%, transparent 50%) 1px;
+        }
+        /* end of title */
+
+        /* social list */
+        .social-list > a {
             transition: ease 0.15s;
         }
-        a:hover {
+        .social-list > a:hover {
             scale: 1.1;
         }
 
-        .filter {
-            backdrop-filter: brightness(1.05) saturate(1.3) blur(3px);
+        .social-list {
+            width: 300px;
         }
+        /* end of social list */
 
-        .container {
-            position: absolute;
-            user-select: text;
-
-            transform: translate(-50%, -50%);
-
-            left: var(--container-left, calc(70% + 2rem));
-            top: var(--container-top, calc(65% - 0px));
-
-            background-color: #3b79c133;
-            border-radius: 1rem;
-            padding: 0.5rem 1.5rem 1.5rem 1.5rem;
-            width: 22rem;
-            max-width: 90%;
-
-            transition: all 0.2s ease-in-out;
-        }
-
-        .expand {
-            position: absolute;
-            width: 3rem;
-            height: 3rem;
-            top: 1em;
-            right: 1em;
-            border-radius: 1rem;
-            corner-shape: squircle;
-            cursor: pointer;
+        header {
+            height: 70vh;
+            background-color: rgb(255, 247, 232);
+            border-bottom: solid 40px #dfbc9a;
         }
     </style>
 </head>
 <body>
-    <div class="container filter">
-        <h1>Folleach</h1>
-        <p>A full-queue developer ^_^</p>
-        <div style="display: grid; grid-auto-flow: column; text-align: center; margin-top: 2em;">
-            <a href="https://github.com/Folleach" aria-label="See my projects on GitHub" style="display: block;">
-                <svg height="35" width="60">
-                    <image xlink:href="content/images/github.svg" />
-                </svg>
-            </a>
-            <a href="https://folleach.net/l/discord" aria-label="Message me on Discord" style="display: block;">
-                <svg height="30" width="60">
-                    <image xlink:href="content/images/discord.svg" />
-                </svg>
-            </a>
-            <a href="https://youtube.com/Folleach" aria-label="Watch my videos on YouTube" style="display: block;">
-                <svg height="30" width="60">
-                    <image xlink:href="content/images/youtube.svg" />
-                </svg>
-            </a>
-            <a href="https://www.twitch.tv/Folleach" aria-label="Watch my streams on Twitch" style="display: block;">
-                <svg height="30" width="60">
-                    <image xlink:href="content/images/twitch.svg" />
-                </svg>
-            </a>
+    <header>
+        <div class="mail-container">
+            <a class="mail-trigger" href="/" data-coded="r~vskp%~q{mzf_ypssz~|w1qzk"></a>
+            <div class="mail-imgs">
+                <img src="content/images/mail2_close.avif" width="100%" />
+                <img src="content/images/mail2_open.avif" decoding="sync" width="100%" />
+            </div>
+            <img class="mail-about" src="content/images/abouts.avif" />
         </div>
-    </div>
-
-    <div class="expand filter">
-        <svg width="3rem" height="3rem">
-            <use xlink:href="content/images/icons.svg#expand"></use>
-        </svg>
-    </div>
+        <div class="title-container">
+            <h1>Hello! ^_^</h1>                      <!-- I like em dash btw -->
+            <p>I'm <span class="flk">Folleach</span> — one of the small creatures in this big world.</p>
+            <p>Here is where you could find <span style="white-space: nowrap;">me <span class="title-social-arrow"></span></span></p>
+            <div class="social-list" style="display: grid; grid-auto-flow: column; text-align: center; margin-top: 0.75em;">
+                <a href="https://github.com/Folleach" aria-label="See my projects on GitHub" style="display: block;">
+                    <svg height="35" width="60">
+                        <image xlink:href="content/images/github.svg" />
+                    </svg>
+                </a>
+                <a href="https://folleach.net/l/discord" aria-label="Message me on Discord" style="display: block;">
+                    <svg height="30" width="60">
+                        <image xlink:href="content/images/discord.svg" />
+                    </svg>
+                </a>
+                <a href="https://youtube.com/Folleach" aria-label="Watch my videos on YouTube" style="display: block;">
+                    <svg height="30" width="60">
+                        <image xlink:href="content/images/youtube.svg" />
+                    </svg>
+                </a>
+                <a href="https://www.twitch.tv/Folleach" aria-label="Watch my streams on Twitch" style="display: block;">
+                    <svg height="30" width="60">
+                        <image xlink:href="content/images/twitch.svg" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <!-- there is nothing to see yet -->
+    </main>
 
     <script>
-        const locationsHorizontal = [
-            { position: '100% 40%', scale: '200%', cleft: 'calc(70% + 2rem)', ctop: 'calc(65% - 0px)' },
-            { position: '10% 5%', scale: '200%', cleft: 'calc(70% + 2rem)', ctop: 'calc(65% - 0px)' },
-            { position: '0% 70%', scale: '235%', cleft: 'calc(70% + 2rem)', ctop: 'calc(65% - 0px)' }
-        ]
-        const locationsVertical = [
-            { position: '70% 50%', scale: '700%', cleft: '50%', ctop: '80%' },
-            { position: '18% 5%', scale: 'cover 200%', cleft: '50%', ctop: '80%' },
-            { position: '6% 80%', scale: 'cover 235%', cleft: '50%', ctop: '80%' }
-        ]
+        const enc = (str, key = 31) => [...str].map(c => String.fromCharCode(c.charCodeAt(0) ^ key)).join('');
 
-        function rand(min, max) {
-            return Math.floor(Math.random() * (max - min + 1)) + min;
-        }
-        let current = rand(0, locationsHorizontal.length);
-
-        function takeLocations() {
-            const aspectRatio = window.innerWidth / window.innerHeight;
-            if (aspectRatio > 1) {
-                return locationsHorizontal;
-            }
-            else {
-                return locationsVertical;
-            }
-        }
-
-        function update(locations) {
-            document.body.style.setProperty('--position', locations[current % locations.length].position);
-            document.body.style.setProperty('--scale', locations[current % locations.length].scale);
-            const container = document.querySelector('.container');
-            container.style.left = locations[current % locations.length].cleft;
-            container.style.top = locations[current % locations.length].ctop;
-        }
-
-        function next() {
-            const locations = takeLocations();
-            current += rand(1, locations.length - 1);
-            update(locations);
-        }
-
-        next();
-
-        document.addEventListener('click', next);
-        window.addEventListener('resize', () => update(takeLocations()));
-        window.addEventListener('load', () => {
-            requestAnimationFrame(() => {
-                document.body.style.transition = 'cubic-bezier(0.075, 0.82, 0.165, 1) 0.5s';
-            })
-        })
-        document.querySelector('.container').addEventListener('click', e => e.stopPropagation());
-        document.querySelector('.expand').addEventListener('click', e => {
-            update([{ position: '80% 50%', scale: 'cover', cleft: '50%', ctop: '65%' }]);
-            e.stopPropagation();
+        document.querySelectorAll('[data-coded]').forEach(e => {
+            const decode = () => {
+                if (e.dataset.coded) {
+                    e.href = enc(e.dataset.coded);
+                }
+            };
+            e.addEventListener('pointerenter', decode);
+            e.addEventListener('touchstart', decode, { passive: true });
+            e.addEventListener('focus', decode);
         });
+
     </script>
 </body>
 
