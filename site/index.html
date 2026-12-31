@@ -38,8 +38,9 @@
             pointer-events: none;
             position: absolute;
             width: 400px;
-            right:  0px;
-            bottom: -104px
+            /* keep head in the focus instead of tail */
+            right:  min(0px, calc(-1 * (425px - 100vw)));
+            bottom: -104px;
         }
         .mail-trigger {
             pointer-events: all;
@@ -73,7 +74,15 @@
             position: absolute;
             right: 420px;
             bottom: 150px;
-            width:  min(420px, calc(100vw - 420px - 24px));
+            width: min(420px, calc(100vw - 420px - 24px));
+        }
+        @media (width <= 750px) {
+            .title-container {
+                bottom: 550px;
+                right: 0px;
+                width: calc(100vw - 4em);
+                padding: 2em;
+            }
         }
 
         .title-social-arrow::after {
@@ -115,9 +124,14 @@
         /* end of social list */
 
         header {
-            height: 70vh;
+            height: max(70vh, 560px);
             background-color: rgb(255, 247, 232);
             border-bottom: solid 40px #dfbc9a;
+        }
+        @media (width <= 750px) {
+            header {
+                height: max(70vh, 900px);
+            }
         }
     </style>
 </head>
